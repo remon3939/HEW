@@ -1,0 +1,607 @@
+html {
+  font-size: 14px;
+}
+
+body {
+  overflow-x: hidden;
+  margin: 0;
+  background-color: #d4dcda;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  display: flex;
+  opacity: 0.8;
+  z-index: 999;
+  background-color: #d4dcda;
+}
+
+.header li :hover {
+  opacity: 0.3;
+}
+
+.logo {
+  margin-left: 10vw;
+  width: 144px;
+}
+
+a {
+  color: #000;
+}
+
+#about {
+  margin-top: 5vw;
+}
+
+.about-wrapper {
+  margin-left: 5vw;
+  display: flex;
+}
+
+.about-img-01 {
+  margin-left: 10vw;
+  width: 50%;
+  border-radius: 50px;
+}
+
+.about-img-02 {
+  margin-top: 25px;
+  width: 50%;
+  border-radius: 50px;
+  /*margin-left: 20vw;*/
+}
+
+.about-content {
+  margin-top: 32px;
+  width: 40vw;
+  margin-left: 22vw;
+}
+
+.about-content p {
+  font-family: "Yuji Syuku";
+  font-size: 1.8rem;
+  line-height: 2.1rem;
+}
+
+.about-content-wrapper {
+  margin-left: -10vw;
+}
+
+.about-img-wrapper {
+  margin-left: 10vw;
+  margin-top: 10px;
+  width: 20vw;
+}
+
+.global-nav {
+  margin-left: 20vw;
+  display: flex;
+  margin-top: 32px;
+}
+
+.global-nav li {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-right: 4vw;
+  white-space: nowrap;
+  font-family: "yuji-syuku", sans-serif;
+}
+
+.main-img {
+  width: 100%;
+}
+
+.about-title {
+  margin-left: 28vw;
+  font-size: 3rem;
+  font-family: "Irish Grover";
+}
+
+#teach {
+  margin-top: 5vw;
+  background-color: #626665;
+  color: #ffffff;
+  font-family: "Yuji Syuku";
+}
+
+.teach-wrapper {
+  display: flex;
+}
+
+.teach-title {
+  margin-left: 10vw;
+  font-size: 3rem;
+}
+
+.teach-content p {
+  margin-top: 3vw;
+  margin-left: 10vw;
+  font-size: 1.8rem;
+  width: 47vw;
+  margin-bottom: 6vw;
+  line-height: 2.1rem;
+}
+
+.teach-img-wrapper {
+  margin-left: 10vw;
+  margin-top: 5vw;
+}
+
+.teach-img {
+  width: 15vw;
+}
+
+.teach-career {
+  margin-left: 10vw;
+  font-size: 1.8rem;
+  margin-bottom: 5vw;
+}
+
+#mizuhiki {
+  font-family: "Yuji Syuku";
+}
+
+.mizuhiki-title {
+  margin-left: 10vw;
+  font-size: 3rem;
+}
+
+.mizuhiki-content {
+  margin-top: 3vw;
+  margin-left: 10vw;
+  font-size: 1.9rem;
+  width: 80vw;
+  margin-bottom: 6vw;
+}
+
+.mizuhiki-content p {
+  line-height: 2.3rem;
+}
+
+.container {
+  margin: 0;
+  width: 100%;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#secret {
+  background-color: #626665;
+  color: #ffffff;
+  font-family: "Yuji Syuku";
+}
+
+.secret-title {
+  margin-left: 10vw;
+  font-size: 3rem;
+}
+
+.menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+  width: 500px;
+  height: 500px;
+  display: flex;
+}
+
+.menu li {
+  display: flex;
+  width: 500px;
+  height: auto;
+  box-sizing: border-box;
+  box-shadow: 2px 4px 6px #bbb;
+  perspective: 1000px; /* 立体感を出す */
+}
+
+.door-left,
+.door-right {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom right,
+    rgb(209 175 105) 0%,
+    rgb(230, 192, 115) 50%,
+    rgb(209 175 105) 100%
+  );
+  transition: transform 1s ease-in-out;
+  transform-origin: center; /* 回転の基点 */
+}
+
+.door-left {
+  left: 0;
+  border-right: 1px solid #aaa;
+}
+
+.door-right {
+  right: 0;
+  border-left: 1px solid #aaa;
+}
+
+.door-touch {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 40px;
+  border-radius: 5px;
+  background: linear-gradient(
+    135deg,
+    rgb(137, 121, 108) 0%,
+    rgb(242, 240, 227) 50%,
+    rgb(137, 121, 108) 100%
+  );
+}
+
+.door-left .door-touch {
+  right: 10px;
+}
+
+.door-right .door-touch {
+  left: 10px;
+}
+
+.img-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.img-box img {
+  width: 500px;
+  height: 100%;
+}
+
+/* ホバー時のアニメーション */
+.menu li:hover .door-left {
+  transform: translateX(-250px); /* 扉の大きさに合わせて変更 */
+  transition: all 1s ease-in-out 0s;
+}
+
+.menu li:hover .door-right {
+  transform: translateX(250px); /* 扉の大きさに合わせて変更 */
+  transition: all 1s ease-in-out 0s;
+}
+
+.menu li:hover .img-box {
+  opacity: 1;
+}
+
+.iframe-wrp {
+  margin-top: 7vw;
+  position: relative;
+  width: 60%;
+  padding-top: 50%;
+  margin-left: 20vw;
+  margin-bottom: 7vw;
+}
+
+.iframe-wrp iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#inquiry {
+  font-family: "Yuji Syuku";
+}
+
+.inquiry-title {
+  margin-left: 10vw;
+  font-size: 3rem;
+}
+
+.inquiry-content p {
+  margin-top: 1vw;
+  margin-left: 10vw;
+  font-size: 1.9rem;
+  width: 80vw;
+}
+
+.map-title {
+  margin-top: 2vw;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 2vw;
+}
+
+footer {
+  background-color: #626665;
+  color: #ffffff;
+}
+
+address {
+  font-style: normal;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer {
+  padding: 2rem;
+  font-size: 15px;
+  color: #4b5564;
+  background: #fff;
+}
+
+.footer-content {
+  margin-left: 5vw;
+  display: inline-block;
+  display: flex;
+}
+.footer-logo {
+  margin-top: 1vw;
+  margin-bottom: 1vw;
+}
+
+.footer-content a {
+  font-size: 1.5rem;
+  color: #ffffff;
+  font-family: "Irish Grover";
+}
+
+.footer-address {
+  text-decoration: underline;
+  margin-bottom: 1vw;
+}
+.logo-wrapper {
+  width: 3vw;
+  height: 3vw;
+}
+
+.instagram-logo {
+  width: 3vw;
+  height: 3vw;
+  margin-left: 60vw;
+  margin-top: 2vw;
+  cursor: pointer;
+}
+
+.instagram-logo:hover {
+  transform: scale(1.1);
+}
+
+@media screen and (max-width: 1200px) {
+  html {
+    font-size: 11px;
+  }
+}
+
+@media screen and (max-width: 1000px) {
+  html {
+    font-size: 9px;
+  }
+
+  .musubi {
+    display: none;
+  }
+
+  #secret {
+    display: none;
+  }
+
+  #inquiry {
+    background-color: #626665;
+    color: #fff;
+  }
+
+  .iframe-wrp {
+    margin-top: 4vw;
+    margin-bottom: 0;
+    margin-left: 25vw;
+    width: 50%;
+  }
+
+  .iframe-wrp iframe {
+    height: 70%;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  html {
+    font-size: 6px;
+  }
+
+  .header {
+    display: block;
+    opacity: 1;
+    position: static;
+  }
+
+  body {
+    padding-top: 0px;
+  }
+
+  .logo {
+    display: none;
+  }
+
+  .global-nav {
+    display: block;
+    margin: 0 auto;
+  }
+  .header {
+    text-align: center;
+    background: none;
+  }
+
+  #g-nav {
+    /*position:fixed;にし、z-indexの数値を大きくして前面へ*/
+    position: fixed;
+    z-index: 999;
+    /*ナビのスタート位置と形状*/
+    top: -120%;
+    left: 0;
+    width: 100%;
+    height: 100vh; /*ナビの高さ*/
+    background: #999;
+    /*動き*/
+    transition: all 0.6s;
+  }
+
+  /*アクティブクラスがついたら位置を0に*/
+  #g-nav.panelactive {
+    top: 0;
+  }
+
+  /*ナビゲーションの縦スクロール*/
+  #g-nav.panelactive #g-nav-list {
+    /*ナビの数が増えた場合縦スクロール*/
+    position: sticky;
+    z-index: 999;
+    width: 100%;
+    height: 100vh; /*表示する高さ*/
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /*ナビゲーション*/
+  #g-nav ul {
+    /*ナビゲーション天地中央揃え*/
+    position: absolute;
+    z-index: 999;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /*リストのレイアウト設定*/
+
+  #g-nav li {
+    list-style: none;
+    text-align: center;
+  }
+
+  #g-nav li a {
+    font-size: 2rem;
+    color: #333;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: bold;
+  }
+
+  /*========= ボタンのためのCSS ===============*/
+  .openbtn {
+    position: fixed;
+    z-index: 9999; /*ボタンを最前面に*/
+    top: 10px;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+  }
+
+  /*×に変化*/
+  .openbtn span {
+    display: inline-block;
+    transition: all 0.4s;
+    position: absolute;
+    left: 14px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #895b8a;
+    width: 45%;
+  }
+
+  .openbtn span:nth-of-type(1) {
+    top: 15px;
+  }
+
+  .openbtn span:nth-of-type(2) {
+    top: 23px;
+  }
+
+  .openbtn span:nth-of-type(3) {
+    top: 31px;
+  }
+
+  .openbtn.active span:nth-of-type(1) {
+    top: 18px;
+    left: 18px;
+    transform: translateY(6px) rotate(-45deg);
+    width: 30%;
+  }
+
+  .openbtn.active span:nth-of-type(2) {
+    opacity: 0;
+  }
+
+  .openbtn.active span:nth-of-type(3) {
+    top: 30px;
+    left: 18px;
+    transform: translateY(-6px) rotate(45deg);
+    width: 30%;
+  }
+
+  .about-title {
+    margin-left: 0;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .about-content {
+    margin-left: none;
+    text-align: center;
+    width: 66%;
+    margin: 0 auto;
+  }
+
+  .about-img-wrapper {
+    display: none;
+  }
+
+  .teach-title {
+    font-size: 2.7rem;
+  }
+
+  .teach-career p {
+    font-size: 1.2rem;
+  }
+
+  .teach-img-wrapper {
+    margin-left: 5vw;
+  }
+
+  .teach-content p {
+    line-height: 100%;
+    width: 55vw;
+    font-size: 1.5rem;
+    margin-bottom: 3vw;
+  }
+
+  .mizuhiki-title {
+    font-size: 2.7rem;
+    margin-top: 2.7rem;
+  }
+
+  .mizuhiki-title br {
+    display: none;
+  }
+
+  .mizuhiki-content p {
+    line-height: 120%;
+  }
+
+  .mizuhiki-content {
+    font-size: 1.6rem;
+  }
+}

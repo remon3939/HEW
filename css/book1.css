@@ -1,0 +1,122 @@
+/* * {
+  border: 1px #000 solid;
+} */
+html {
+  background-color: #d4dcda;
+  font-family: "Yuji Syuku";
+  font-size: 12px;
+}
+
+div {
+  color: black; /* 文字色を白色に */
+}
+
+.odd {
+  background-color: rgb(255, 255, 255);
+}
+.even {
+  background-color: rgb(255, 255, 255);
+}
+
+#flipbook > div {
+  margin: 0;
+}
+
+.wrapper {
+  height: calc(100vh - 40px);
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.wrapper .arrow {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 60%;
+}
+
+.wrapper .arrow button {
+  padding: 0;
+  text-align: center;
+  width: 40px;
+  height: 40px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+#flipbook .page {
+  width: 525px; /* ページの半分の幅 */
+  height: 750px;
+  position: relative;
+}
+
+#flipbook .page img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  object-fit: cover;
+}
+
+.start {
+  background-color: rgb(255, 231, 179);
+}
+
+.end {
+  background-color: rgb(255, 231, 179);
+}
+
+.back {
+  height: 40px;
+  display: flex;
+  flex-direction: row;
+}
+
+.back form {
+  height: 100%;
+}
+
+.back form input {
+  padding: 0 20px;
+  height: 100%;
+}
+
+.back-btn {
+  padding: 0 20px;
+}
+
+.musubi-title {
+  margin-top: 1.7rem;
+  margin-left: 10%;
+  font-size: 1.7rem;
+}
+
+.musubi-history {
+  margin-top: 1rem;
+  font-size: 1rem;
+  width: 80%;
+  margin-left: 10%;
+}
+
+.start p {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.musubi-content-title {
+  margin-top: 1.7rem;
+  margin-left: 10%;
+  font-size: 1.7rem;
+}
+
+.musubi-content-1 {
+  margin-top: 1rem;
+  font-size: 1rem;
+  width: 80%;
+  margin-left: 10%;
+}

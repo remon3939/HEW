@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>〜結び</title>
+        <!-- <script
+      src="https://code.jquery.com/jquery-3.4.1.min.js"
+      integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+      crossorigin="anonymous"
+      defer
+      ></script> -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+            integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        ></script>
+        <!-- <script src="js/jquery-3.7.1.min.js" defer></script> -->
+        <!--jQueryをCDNから取得-->
+        <!-- <script type="text/javascript" src="js/turn.min.js" defer></script> -->
+        <!-- <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"
+      integrity="sha512-rFun1mEMg3sNDcSjeGP35cLIycsS+og/QtN6WWnoSviHU9ykMLNQp7D1uuG1AzTV2w0VmyFVpszi2QJwiVW6oQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      ></script> -->
+        <script src="js/turn.min2.js"></script>
+        <script src="./js/turn.2.js" defer></script>
+        <script src="js/back.js" defer></script>
+        <link
+            href="https://fonts.googleapis.com/css?family=Yuji Syuku"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/book1.css" />
+    </head>
+    <body>
+        <div class="back">
+            <button class="back-btn" data-url="library.html">←戻る</button>
+        </div>
+        <div class="wrapper">
+            <div id="flipbook">
+                <div class="page start hard">
+                    <p>あわじ結び</p>
+                    <img src="images/book1-title.jpg" alt="Page Image" />
+                </div>
+
+                <div class="page">
+                    <div class="musubi-title">あわじ結びの歴史</div>
+                    <div class="musubi-history">
+                        あわじ結びは、日本の伝統的な水引の結び方で、特に格式の高い場面で使われることが多いです。その起源には諸説がありますが、一般的には淡路島の「あわび」や「鮑」の形に由来すると言われています。あわじ結びは、強い絆を象徴するもので、結び目がしっかりとしており、一度結ぶとほどきにくい特性があります。この特徴は、贈答品や祝い事において「強い結びつき」を表現するのに適しているため、結婚式や長寿祝い、神事などの重要な儀式で使用されます。あわじ結びを使うことで、相手に対する敬意や真心を表すことができ、贈り物やメッセージに特別な意味を持たせることができます。格式高い場所で使われることが多い理由は、こうした特性が、贈り主の気持ちや儀式の重さを強調するためです。
+                    </div>
+                    <div class="musubi-content-title">結び方</div>
+                    <div class="musubi-content-1"></div>
+                </div>
+                <div class="page">Page 2</div>
+
+                <div class="">Page 3</div>
+                <div class="hard">Page 4</div>
+
+                <div class="hard end"></div>
+            </div>
+            <div class="arrow">
+                <button class="left">←</button>
+                <button class="right">→</button>
+            </div>
+        </div>
+        <script>
+            (function (d) {
+                var config = {
+                        kitId: "tcn8lax",
+                        scriptTimeout: 3000,
+                        async: true,
+                    },
+                    h = d.documentElement,
+                    t = setTimeout(function () {
+                        h.className =
+                            h.className.replace(/\bwf-loading\b/g, "") +
+                            " wf-inactive";
+                    }, config.scriptTimeout),
+                    tk = d.createElement("script"),
+                    f = false,
+                    s = d.getElementsByTagName("script")[0],
+                    a;
+                h.className += " wf-loading";
+                tk.src = "https://use.typekit.net/" + config.kitId + ".js";
+                tk.async = true;
+                tk.onload = tk.onreadystatechange = function () {
+                    a = this.readyState;
+                    if (f || (a && a != "complete" && a != "loaded")) return;
+                    f = true;
+                    clearTimeout(t);
+                    try {
+                        Typekit.load(config);
+                    } catch (e) {}
+                };
+                s.parentNode.insertBefore(tk, s);
+            })(document);
+        </script>
+    </body>
+</html>
